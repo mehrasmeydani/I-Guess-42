@@ -1,6 +1,6 @@
 # i guess low
 
-A daily lowest-unique-number game for 42 students. Sign in with your intra
+A daily lowest-unique-number game. Sign in with your intra
 account, put one whole number in, and at **12:42 Europe/Vienna** the lowest
 number that *exactly one person* picked wins the day.
 
