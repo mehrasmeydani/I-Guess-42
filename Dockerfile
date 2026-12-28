@@ -9,7 +9,7 @@
 # the moment one moves, every layer under it misses the cache, and a release
 # that only touched src/ recompiles all 281 crates. Dependabot proposes new
 # digests on `dev`, so that slow build happens when someone merges it.
-FROM rust:1-slim-bookworm@sha256:a24e292b4af7bdee351a31d3a6379972a5652f0ea22a1b6d6883324ac4f5097c AS builder
+FROM rust:1-slim-bookworm@sha256:47145dcd375f5f2a29b245a79009b5a341c6001cf42e9bff5f5e5ab9f4abf16a AS builder
 
 RUN apt-get update \
  && apt-get install -y --no-install-recommends build-essential pkg-config \
@@ -37,7 +37,7 @@ COPY static ./static
 RUN touch src/main.rs && cargo build --release
 
 # ---- runtime --------------------------------------------------------------
-FROM debian:bookworm-slim@sha256:7c7b2c966bc9ee8cedfeef67e0e279108992c77681fa595db4a9d65c06ccc587
+FROM debian:bookworm-slim@sha256:8fc23199a66929a35c183c2592c022cd5a99f07fd512fc0e1b9cee4b7329fe2c
 
 # ca-certificates is required to reach https://api.intra.42.fr.
 RUN apt-get update \
